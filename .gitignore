@@ -28,3 +28,6 @@ yarn-error.log
 frankenphp
 
 .ecosystem.config.js
+
+composer.phar
+composer-setup.php
