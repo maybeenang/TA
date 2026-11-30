@@ -4,6 +4,8 @@ services:
     ports:
       - "8088:8000"
     environment:
+      - APP_NAME=LecturaReport
+      - APP_KEY=${APP_KEY}
       - DB_CONNECTION=pgsql
       - DB_HOST=apps-postgres
       - DB_PORT=5432

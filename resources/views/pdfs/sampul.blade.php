@@ -1,6 +1,6 @@
 <h1 class="text-center text-2xl font-bold">PORTOFOLIO PERKULIAHAN</h1>
 <div class="mx-auto mt-24 h-[300px] w-[300px]">
-    <img src="data:image/png;base64,{{ $iteraLogoBase64 }}" alt="Logo ITERA" />
+    <img src="data:image/png;base64,{{ $iteraLogoBase64 }}" alt="Logo Institusi" />
 </div>
 <div class="mt-16 flex w-full justify-center">
     <table class="w-fit whitespace-nowrap text-xs">
@@ -46,7 +46,7 @@
     <h1 class="text-center text-xl font-bold">
         {{ strtoupper($laporan->classRoom?->course?->programStudi?->fakultas?->name) ?? '' }}
     </h1>
-    <h1 class="text-center text-xl font-bold">INSTITUT TEKNOLOGI SUMATERA</h1>
+    <h1 class="text-center text-xl font-bold">UNIVERSITAS TEKNOLOGI NUSANTARA</h1>
     <h1 class="text-center text-xl font-bold">
         {{ date('Y') }}
     </h1>

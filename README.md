@@ -1,4 +1,4 @@
-# TA (Tugas Akhir)
+# LecturaReport
 
 Final year project (**Tugas Akhir**) web application built with **Laravel 11 + Livewire 3 + Flux UI**, a multi role academic platform with breadcrumbs, Excel/PDF reporting, and realtime updates via Mercure.
 
