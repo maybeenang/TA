@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8088:8000"
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=apps-postgres
+      - DB_PORT=5432
+      - DB_DATABASE=ta
+      - DB_USERNAME=ta
+      - DB_PASSWORD=ta
+      - REDIS_HOST=apps-redis
+      - REDIS_PORT=6379
+    networks:
+      - apps_default
+
+networks:
+  apps_default:
+    external: true
