@@ -8,6 +8,7 @@ FROM dunglas/frankenphp:1-php8.3 AS base
 WORKDIR /app
 
 RUN install-php-extensions \
+    pdo_pgsql \
     pdo_mysql \
     mbstring \
     gd \
@@ -36,17 +37,13 @@ RUN composer install \
 # ----- Stage 3: frontend assets (Node, di dalam Docker — bukan di host) ------
 FROM node:22-alpine AS assets
 WORKDIR /app
-RUN corepack enable
-COPY package.json pnpm-lock.yaml* package-lock.json* yarn.lock* ./
-RUN if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; \
-    elif [ -f yarn.lock ]; then yarn --frozen-lockfile; \
-    else npm ci; fi
+COPY package.json package-lock.json* ./
+RUN npm ci || npm install
+COPY --from=vendor /app/vendor ./vendor
 COPY vite.config.* tailwind.config.* postcss.config.* tsconfig.json* ./
 COPY resources ./resources
 COPY public ./public
-RUN if [ -f pnpm-lock.yaml ]; then pnpm build; \
-    elif [ -f yarn.lock ]; then yarn build; \
-    else npm run build; fi
+RUN npm run build
 
 # ----- Stage 4: runtime final ------------------------------------------------
 FROM base AS final
