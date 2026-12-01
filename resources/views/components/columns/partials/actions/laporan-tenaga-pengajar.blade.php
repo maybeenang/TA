@@ -13,7 +13,7 @@
             </a>
 
             @if ($value->isEditable)
-                <x-dropdown-menu.item x-on:click="$dispatch('open-confirm-laporan-verifikasi', {{$value->id}})">
+                <x-dropdown-menu.item x-on:click="$dispatch('open-confirm-laporan-verifikasi', '{{ $value->id }}')">
                     Ajukan Verifikasi
                 </x-dropdown-menu.item>
             @endif

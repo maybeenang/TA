@@ -3,6 +3,7 @@
     x-data="{
         ev: null,
         init() {
+            if (!window.mercureUrl || window.mercureUrl === 'undefined') return
             this.ev = new EventSource(
                 `${window.mercureUrl}?topic=${encodeURIComponent('report-updated')}`,
             )
@@ -16,7 +17,7 @@
     @isset($menuData)
         @foreach ($menuData[0]->menu as $item)
             @isset($item->role)
-                @if (! auth()->user()->hasRole($item->roles))
+                @if (! auth()->user()->hasRole($item->role))
                     @continue
                 @endif
             @endisset

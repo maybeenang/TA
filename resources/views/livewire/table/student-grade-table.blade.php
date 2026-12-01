@@ -54,7 +54,7 @@
                                         </button>
                                     @else
                                         <button
-                                            wire:click="startEditing({{ $row['student_id'] }})"
+                                            wire:click="startEditing('{{ $row['student_id'] }}')"
                                             class="text-blue-600 hover:text-blue-900"
                                         >
                                             <x-icons.pencil-icon />
@@ -94,7 +94,7 @@
                                         </button>
                                     @else
                                         <button
-                                            wire:click="startEditing({{ $row['student_id'] }})"
+                                            wire:click="startEditing('{{ $row['student_id'] }}')"
                                             class="text-blue-600 hover:text-blue-900"
                                         >
                                             <x-icons.pencil-icon />

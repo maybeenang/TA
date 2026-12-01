@@ -9,6 +9,7 @@
                 this.isMobile = window.innerWidth < 768
             })
 
+            if (!window.mercureUrl || window.mercureUrl === 'undefined') return
             this.ev = new EventSource(
                 `${window.mercureUrl}?topic=${encodeURIComponent('notification-user-' + this.userId)}`,
             )

@@ -11,7 +11,7 @@
             <a href="{{ route('tenaga-pengajar.laporan.edit', $value) }}">
                 <x-dropdown-menu.item>Edit</x-dropdown-menu.item>
             </a>
-            <x-dropdown-menu.item x-on:click="$dispatch('open-confirm-laporan-verifikasi', {{$value->id}})">
+            <x-dropdown-menu.item x-on:click="$dispatch('open-confirm-laporan-verifikasi', '{{ $value->id }}')">
                 Ajukan Verifikasi
             </x-dropdown-menu.item>
         </x-dropdown-menu.content>
