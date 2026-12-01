@@ -48,18 +48,26 @@ RUN npm run build
 # ----- Stage 4: runtime final ------------------------------------------------
 FROM base AS final
 
+# Browsershot generates reports at runtime and needs Node, Puppeteer and Chromium.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends chromium nodejs npm \
+    && PUPPETEER_SKIP_DOWNLOAD=true npm install --global puppeteer@23.11.1 \
+    && npm cache clean --force \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+
 # Hapus dir default image, ambil source + hasil build dari stage sebelumnya
 COPY --from=vendor /app/vendor ./vendor
 COPY --from=assets /app/public/build ./public/build
 COPY . .
 
 RUN composer dump-autoload --no-dev --optimize \
-    && php artisan config:cache || true \
-    && php artisan route:cache || true \
-    && php artisan view:cache || true
+    && php artisan route:cache \
+    && php artisan view:cache
 
 # Permission & storage skeleton (prod-safe)
-RUN mkdir -p storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache \
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 

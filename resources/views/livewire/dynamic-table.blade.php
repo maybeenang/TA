@@ -18,6 +18,10 @@
         </div>
     @endif
 
+    @php
+        $rows = $this->data();
+    @endphp
+
     <div class="relative overflow-x-auto">
         <table class="mb-8 mt-2 w-full table-auto border-collapse border border-zinc-300 text-left">
             <thead>
@@ -52,7 +56,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($this->data() as $row)
+                @forelse ($rows as $row)
                     <tr class="align-top odd:bg-zinc-50 even:bg-white">
                         @if ($this->numbering)
                             <td class="border border-zinc-300 px-2 py-2">{{ $loop->iteration }}</td>
@@ -107,7 +111,7 @@
     </div>
 
     {{
-        $this->data()->links(
+        $rows->links(
             data: [
                 "scrollTo" => false,
             ],

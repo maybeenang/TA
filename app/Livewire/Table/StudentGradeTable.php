@@ -84,6 +84,8 @@ class StudentGradeTable extends Component
 
     public function data()
     {
+        $this->laporan->loadMissing(['gradeComponents', 'grades.student', 'grades.studentGrades']);
+
         return $this->laporan->grades->map(function ($grade) {
             $student = $grade->student;
             $studentGrades = $grade->studentGrades->keyBy('grade_component_id');

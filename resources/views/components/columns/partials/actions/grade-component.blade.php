@@ -10,7 +10,7 @@
             <x-icons.v-three-dots-icon />
         </x-dropdown-menu.trigger>
         <x-dropdown-menu.content>
-            <x-dropdown-menu.item @click="$dispatch('open-edit-grade-component', {id: {{$value}}} )">
+            <x-dropdown-menu.item @click="$dispatch('open-edit-grade-component', {id: '{{ $value }}'} )">
                 Edit
             </x-dropdown-menu.item>
             <x-dropdown-menu.item @click="deleteDialog = true">Delete</x-dropdown-menu.item>
@@ -25,7 +25,7 @@
 
                 <x-dialog.footer>
                     <x-button variant="secondary" @click="deleteDialog = false">Batal</x-button>
-                    <x-button variant="destructive" wire:click="delete({{$value}})">Hapus</x-button>
+                    <x-button variant="destructive" wire:click="delete('{{ $value }}')">Hapus</x-button>
                 </x-dialog.footer>
             </x-dialog.header>
         </x-dialog.content>

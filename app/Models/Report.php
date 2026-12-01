@@ -110,19 +110,21 @@ class Report extends Model
 
         $metodePerkuliahan = $this->teaching_methods !== null && $this->self_evaluation !== null && $this->follow_up_plan !== null;
 
-        $metodeEvaluasi = $this->cpmks()->each(function ($cpmk) {
-            return $cpmk->code !== null && $cpmk->description !== null && $cpmk->criteria !== null && $cpmk->average_score !== null;
-        });
+        $metodeEvaluasi = $this->cpmks()->exists()
+            && ! $this->cpmks()->where(function ($query) {
+                $query->whereNull('code')->orWhereNull('description')
+                    ->orWhereNull('criteria')->orWhereNull('average_score');
+            })->exists();
 
-        $presensiDanKeaktifan = $this->attendanceAndActivities()->each(function ($attendanceAndActivity) {
-            return $attendanceAndActivity->student_present !== null && $attendanceAndActivity->student_active !== null;
-        });
+        $presensiDanKeaktifan = $this->attendanceAndActivities()->exists()
+            && ! $this->attendanceAndActivities()->where(function ($query) {
+                $query->whereNull('student_present')->orWhereNull('student_active');
+            })->exists();
 
         $kriteriaPenilaian = $this->gradeComponents->count() > 0 && $this->gradeScales->count() > 0;
 
-        $penilaianMahasiswa = $this->grades()->each(function ($grade) {
-            return $grade->letter !== null;
-        });
+        $penilaianMahasiswa = $this->grades()->exists()
+            && ! $this->grades()->whereNull('letter')->exists();
 
 
         $kuisioner = $this->quistionnaires->count() > 0;
